@@ -72,9 +72,18 @@ public struct FeedbackView: View {
             }
 
             Section {
-                TextField(text: $text, axis: .vertical) {
-                    Text(kind == .bug ? "What happened, and what did you expect?" : "What would you like the app to do?", bundle: .module)
+                // The hint goes in `prompt` (placeholder text inside the box)
+                // and the label is hidden. On the Mac, a Form lays a labeled
+                // field out as two columns, so a hint passed as the label took
+                // the left half and left only the right half for typing.
+                TextField(
+                    text: $text,
+                    prompt: Text(kind == .bug ? "What happened, and what did you expect?" : "What would you like the app to do?", bundle: .module),
+                    axis: .vertical
+                ) {
+                    Text("Description", bundle: .module)
                 }
+                .labelsHidden()
                 .lineLimit(5...12)
                 .focused($textFocused)
                 .accessibilityLabel(Text("Description", bundle: .module))
@@ -102,9 +111,11 @@ public struct FeedbackView: View {
                 }
 
                 if asksForEmail {
-                    TextField(text: $email) {
-                        Text("Email (optional, for a reply)", bundle: .module)
+                    // Same as the description: a placeholder, not a left-column label.
+                    TextField(text: $email, prompt: Text("Email (optional, for a reply)", bundle: .module)) {
+                        Text("Email", bundle: .module)
                     }
+                    .labelsHidden()
                     .textContentType(.emailAddress)
                     #if os(iOS)
                     .keyboardType(.emailAddress)
