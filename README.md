@@ -141,13 +141,14 @@ passing the screen name helps when you read the report later.
 
 ## Privacy label
 
-- **Default (no email field):** reports contain only what the user types plus
-  app version, OS version and device model. That's diagnostic data the user
-  sends on purpose, so you can keep **Data Not Collected**.
-  ⚠️ Confirm this reading against Apple's current App Privacy guidance before
-  your first submission.
-- **With `asksForEmail: true`:** declare **Contact Info → Email Address**, used
-  for **App Functionality**, not linked to tracking.
+- **Default (no email field):** declare **Customer Support** (the message) and **Other
+  Diagnostic Data** (app version, OS version, device model). Both: App Functionality,
+  not linked, not tracking. Add the same two to the app's `PrivacyInfo.xcprivacy`.
+  Apple exempts optional feedback forms only if the form also shows the person's name,
+  and this one does not. "Not linked" relies on the server erasing the hashed IP
+  address after a day.
+- **With `asksForEmail: true`:** also declare **Contact Info → Email Address**, and
+  mark all of it as linked to the person.
 
 ## Development
 
